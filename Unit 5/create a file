@@ -1,0 +1,56 @@
+
+#include <stdio.h>
+
+int main()
+{
+    FILE *fp;
+    int roll;
+    char name[50];
+    float marks;
+
+    // Accept student details
+    printf("Enter Roll Number: ");
+    scanf("%d", &roll);
+
+    printf("Enter Name: ");
+    scanf("%s", name);
+
+    printf("Enter Marks: ");
+    scanf("%f", &marks);
+
+    // Create and write to file
+    fp = fopen("student.txt", "w");
+
+    if(fp == NULL)
+    {
+        printf("File cannot be opened.");
+        return 1;
+    }
+
+    fprintf(fp, "Roll Number: %d\n", roll);
+    fprintf(fp, "Name: %s\n", name);
+    fprintf(fp, "Marks: %.2f\n", marks);
+
+    fclose(fp);
+
+    // Read and display file data
+    fp = fopen("student.txt", "r");
+
+    if(fp == NULL)
+    {
+        printf("File cannot be opened.");
+        return 1;
+    }
+
+    printf("\n--- Student Details ---\n");
+
+    char ch;
+    while((ch = fgetc(fp)) != EOF)
+    {
+        putchar(ch);
+    }
+
+    fclose(fp);
+
+    return 0;
+}
